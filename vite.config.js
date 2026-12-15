@@ -2,8 +2,6 @@ import { defineConfig } from 'vite'
 import vue from '@vitejs/plugin-vue'
 
 export default defineConfig({
-  // 相对路径：本地 3001 根路径和 GitHub Pages 的 /<repo>/ 子路径都能用
-  base: './',
   plugins: [vue()],
   server: {
     host: '127.0.0.1',

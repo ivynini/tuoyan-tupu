@@ -2,7 +2,7 @@
 import { computed, onMounted, onUnmounted, reactive, ref } from 'vue'
 import { ElMessage, ElMessageBox } from 'element-plus'
 import { db } from '../db/schema'
-import { exportIcs } from '../services/exportData'
+import { downloadIcs } from '../services/reminderApi'
 import { getPresets, getUploads, removeUpload, saveUpload } from '../services/wallpapers'
 import { seedDemoData } from '../db/seed'
 import { useReminderStore } from '../stores/reminders'
@@ -105,7 +105,6 @@ const snoozeOptions = [5, 10, 20, 30]
 const streamText = computed(() => {
   if (reminders.streamStatus === 'open') return '已连接，到点会推送到这个页面'
   if (reminders.streamStatus === 'error') return '连接暂时断开，页面内扫描仍在工作'
-  if (reminders.streamStatus === 'local') return '本地提醒：页面开着时，到点会弹出卡片'
   return '正在连接提醒通道…'
 })
 
@@ -125,7 +124,7 @@ async function exportCalendar() {
     return
   }
   try {
-    await exportIcs(
+    await downloadIcs(
       list.map((t) => ({
         id: t.id,
         title: t.title,

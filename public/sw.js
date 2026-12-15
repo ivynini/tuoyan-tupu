@@ -25,7 +25,7 @@ self.addEventListener('notificationclick', (event) => {
           return
         }
       }
-      await self.clients.openWindow(self.registration.scope)
+      await self.clients.openWindow('/')
     })()
   )
 })

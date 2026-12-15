@@ -26,20 +26,8 @@ npm start              # http://127.0.0.1:3001
 npm run build && npm run smoke
 ```
 
-冒烟测试自己起一个临时服务（2 秒扫一次提醒），用无头 Edge 真实跑 71 项检查，
+冒烟测试自己起一个临时服务（2 秒扫一次提醒），用无头 Edge 真实跑 66 项检查，
 截图落在 `docs/shots/`。不需要另开终端。
-
-### 在线版（GitHub Pages，纯静态）
-
-<https://ivynini.github.io/tuoyan-tupu/> —— 打开即用，数据仍然只存在你自己的浏览器里。
-
-推 `main` 会自动构建部署（`.github/workflows/pages.yml`）。这条路径没有 Node 后端：
-
-- 提醒改成页面内 30 秒扫描，**页面开着时**到点照样弹卡片；关掉页面就收不到（没有后台推送）。
-- 导出 JSON / CSV / ICS 在浏览器里生成，功能不变。
-- 设置页的「提醒通道」会显示成「本地提醒」。
-
-想复现同样的静态构建：`VITE_STATIC=1 npm run build`（Windows PowerShell：`$env:VITE_STATIC='1'; npm run build`）。
 
 ## 三步进度
 
@@ -179,17 +167,17 @@ npm run build && npm run smoke
 tuoyan-tupu/
 ├─ server/
 │  ├─ index.js          Express：静态托管 + 提醒 API + 导出
-│  └─ reminders.js      内存队列 + node-cron 扫描 + SSE 连接池
-├─ shared/              csv.js / ics.js：浏览器和 Node 共用的导出生成
-├─ .github/workflows/   pages.yml：推 main 自动构建发布到 GitHub Pages
-├─ scripts/smoke.mjs    临时服务 + 无头浏览器 71 项检查 + 截图
+│  ├─ reminders.js      内存队列 + node-cron 扫描 + SSE 连接池
+│  ├─ ics.js            日历导出
+│  └─ csv.js            任务表导出
+├─ scripts/smoke.mjs    临时服务 + 无头浏览器 66 项检查 + 截图
 ├─ public/              manifest、sw.js、图标
 ├─ src/
 │  ├─ assets/wallpapers/ 预设壁纸（放图即用）
 │  ├─ db/               schema（Dexie）、seed（演示数据）
-│  ├─ composables/      useReminderBridge、useAppearance（壁纸 / 深浅判断）、useBuildWatch
+│  ├─ composables/      useReminderBridge、useAppearance（壁纸 / 深浅判断）
 │  ├─ services/         events、ranking、reminder*、timer、metrics、chartOptions、exportData、
-│  │                    apiStatus（有没有后端）、wallpapers、procrastinationWarnings
+│  │                    wallpapers（预设 + 上传）、procrastinationWarnings（提醒文案）
 │  ├─ stores/           tasks / reminders / settings / warn
 │  ├─ components/       ui、task、reminder、report（指标卡 + 图表容器）、warn（拖延提醒弹窗）
 │  ├─ views/            TaskList / TaskNew / TaskDetail / Report / Settings

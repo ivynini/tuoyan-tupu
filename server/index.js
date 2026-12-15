@@ -3,8 +3,8 @@ import fs from 'node:fs'
 import path from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { createReminderHub } from './reminders.js'
-import { buildIcs } from '../shared/ics.js'
-import { buildCsv } from '../shared/csv.js'
+import { buildIcs } from './ics.js'
+import { buildCsv } from './csv.js'
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url))
 const rootDir = path.resolve(__dirname, '..')

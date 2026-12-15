@@ -2,7 +2,6 @@ import { onMounted, onUnmounted, watch } from 'vue'
 import { db } from '../db/schema'
 import { listEvents, logEvent } from '../services/events'
 import { notifyReminder } from '../services/notify'
-import { apiOnline, probeApi } from '../services/apiStatus'
 import { openReminderStream, syncReminders } from '../services/reminderApi'
 import { computeDue, computePending, hasSentFor } from '../services/reminderScheduler'
 import { useReminderStore } from '../stores/reminders'
@@ -31,7 +30,7 @@ export function useReminderBridge() {
   }
 
   async function syncNow() {
-    if (!apiOnline.value || !settings.deviceId) return
+    if (!settings.deviceId) return
     const items = computePending(tasks.items, await allEvents(), settings.advanceMin)
     await syncReminders(settings.deviceId, items)
   }
@@ -77,17 +76,12 @@ export function useReminderBridge() {
 
   onMounted(async () => {
     if (!tasks.ready) await tasks.load()
+    stream = openReminderStream(settings.deviceId, {
+      onReminder,
+      onStatus: (status) => reminders.setStreamStatus(status)
+    })
     await scanDue()
-    // 有服务端就接 SSE；纯静态部署没有 /api，退回本地扫描
-    if (await probeApi()) {
-      stream = openReminderStream(settings.deviceId, {
-        onReminder,
-        onStatus: (status) => reminders.setStreamStatus(status)
-      })
-      await syncNow()
-    } else {
-      reminders.setStreamStatus('local')
-    }
+    await syncNow()
     scanTimer = setInterval(() => scanDue(), 30000)
   })
 
