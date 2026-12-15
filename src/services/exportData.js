@@ -1,18 +1,18 @@
+import { buildCsv } from '../../shared/csv.js'
+import { buildIcs } from '../../shared/ics.js'
+
 function stamp() {
   const d = new Date()
   const p = (n) => String(n).padStart(2, '0')
   return `${d.getFullYear()}${p(d.getMonth() + 1)}${p(d.getDate())}-${p(d.getHours())}${p(d.getMinutes())}`
 }
 
-async function postForFile(url, body, filename) {
-  const res = await fetch(url, {
-    method: 'POST',
-    headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify(body)
-  })
-  if (!res.ok) throw new Error('导出服务没有响应，稍后再试')
-
-  const blob = await res.blob()
+/**
+ * 全部在浏览器里生成，不经过服务端。
+ * 这样纯静态部署（GitHub Pages）也能导出，数据不出本机。
+ */
+function download(text, filename, type, { bom = false } = {}) {
+  const blob = new Blob([bom ? `\uFEFF${text}` : text], { type })
   const href = URL.createObjectURL(blob)
   const a = document.createElement('a')
   a.href = href
@@ -25,18 +25,25 @@ async function postForFile(url, body, filename) {
 
 /** 任务 + 事件全量导出，答辩时可以当原始材料 */
 export async function exportJson(tasks, events) {
-  await postForFile(
-    '/api/export/json',
-    { app: 'tuoyan-tupu', exportedAt: Date.now(), tasks, events },
-    `tuoyan-data-${stamp()}.json`
+  const payload = { app: 'tuoyan-tupu', exportedAt: Date.now(), tasks, events }
+  download(
+    JSON.stringify(payload, null, 2),
+    `tuoyan-data-${stamp()}.json`,
+    'application/json;charset=utf-8'
   )
 }
 
 /** 任务表导出，Excel 直接能开 */
 export async function exportCsv(tasks, netByTask) {
-  await postForFile(
-    '/api/export/csv',
-    { tasks, netByTask },
-    `tuoyan-tasks-${stamp()}.csv`
+  download(
+    buildCsv(tasks, netByTask || {}),
+    `tuoyan-tasks-${stamp()}.csv`,
+    'text/csv;charset=utf-8',
+    { bom: true }
   )
+}
+
+/** 计划开始导出成日历文件 */
+export async function exportIcs(tasks) {
+  download(buildIcs(tasks), 'tuoyan-plan.ics', 'text/calendar;charset=utf-8')
 }

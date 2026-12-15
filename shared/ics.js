@@ -1,3 +1,5 @@
+/** .ics 生成：浏览器和 Node 共用同一份 */
+
 const PROD_ID = '-//tuoyan-tupu//拖延图谱//CN'
 
 function escapeText(value) {

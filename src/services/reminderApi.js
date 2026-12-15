@@ -28,22 +28,3 @@ export function openReminderStream(deviceId, { onReminder, onStatus } = {}) {
 
   return es
 }
-
-export async function downloadIcs(tasks) {
-  const res = await fetch('/api/export/ics', {
-    method: 'POST',
-    headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify({ tasks })
-  })
-  if (!res.ok) throw new Error('导出没有成功')
-
-  const blob = await res.blob()
-  const url = URL.createObjectURL(blob)
-  const a = document.createElement('a')
-  a.href = url
-  a.download = 'tuoyan-plan.ics'
-  document.body.appendChild(a)
-  a.click()
-  a.remove()
-  setTimeout(() => URL.revokeObjectURL(url), 2000)
-}

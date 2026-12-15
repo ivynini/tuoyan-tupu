@@ -17,7 +17,7 @@ app.mount('#app')
 // 只在生产构建里注册 SW：开发时避免旧壳缓存干扰调试
 if (import.meta.env.PROD && 'serviceWorker' in navigator) {
   window.addEventListener('load', () => {
-    navigator.serviceWorker.register('/sw.js').catch(() => {
+    navigator.serviceWorker.register(`${import.meta.env.BASE_URL}sw.js`).catch(() => {
       /* 注册失败不影响页面内提醒 */
     })
   })

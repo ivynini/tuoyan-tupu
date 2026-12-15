@@ -1,3 +1,5 @@
+/** CSV 生成：浏览器和 Node 共用同一份，导出的文件一模一样 */
+
 const STATUS_LABEL = {
   planned: '待开始',
   running: '进行中',

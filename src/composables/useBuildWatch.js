@@ -1,4 +1,5 @@
 import { onMounted, onUnmounted } from 'vue'
+import { probeApi } from '../services/apiStatus'
 
 /**
  * 新版本自愈：页面开着的时候重新 build 了，旧 JS 还在内存里跑，
@@ -41,6 +42,8 @@ export function useBuildWatch() {
     if (checking || reloaded) return
     checking = true
     try {
+      // 纯静态部署没有 /api，这里自然跳过
+      if (!(await probeApi())) return
       const res = await fetch('/api/health', { cache: 'no-store' })
       if (!res.ok) return
       const data = await res.json()
