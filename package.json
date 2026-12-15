@@ -1,0 +1,30 @@
+{
+  "name": "tuoyan-tupu",
+  "private": true,
+  "version": "0.3.0",
+  "type": "module",
+  "description": "拖延图谱 · 大学生任务拖延分析与柔性干预助手",
+  "scripts": {
+    "dev": "concurrently -k -n api,web -c blue,green \"npm:dev:api\" \"npm:dev:web\"",
+    "dev:api": "node server/index.js",
+    "dev:web": "vite",
+    "build": "vite build",
+    "start": "node server/index.js",
+    "smoke": "node scripts/smoke.mjs"
+  },
+  "dependencies": {
+    "dexie": "4.4.7",
+    "echarts": "5.6.0",
+    "element-plus": "2.14.8",
+    "express": "4.22.3",
+    "node-cron": "4.6.0",
+    "pinia": "3.0.4",
+    "vue": "3.5.46",
+    "vue-router": "4.6.5"
+  },
+  "devDependencies": {
+    "@vitejs/plugin-vue": "6.0.11",
+    "concurrently": "9.2.5",
+    "vite": "7.3.8"
+  }
+}

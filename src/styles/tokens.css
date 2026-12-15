@@ -1,0 +1,58 @@
+:root {
+  color-scheme: light;
+
+  /* 底色与层次 */
+  --c-bg: #f4f6fb;
+  --c-bg-deep: #eef1f9;
+  --c-surface: #ffffff;
+  --c-surface-2: #f8faff;
+  --c-line: #e6eaf3;
+  --c-line-strong: #d8dfec;
+
+  /* 文字 */
+  --c-ink: #1d2331;
+  --c-ink-2: #5b6478;
+  --c-ink-3: #8b94a7;
+
+  /* 主色：靛蓝；强调：暖橙。整体冷静、不评判 */
+  --c-primary: #5b6cff;
+  --c-primary-strong: #4253f0;
+  --c-primary-soft: #eef0ff;
+  --c-accent: #ffb020;
+  --c-accent-soft: #fff5e1;
+  --c-ok: #2fa37b;
+  --c-ok-soft: #e8f7f1;
+  --c-warn: #e07a4f;
+  --c-warn-soft: #fdede6;
+  --c-violet: #8b5cf6;
+  --c-violet-soft: #f2ecfe;
+
+  --radius-xs: 8px;
+  --radius-sm: 12px;
+  --radius: 16px;
+  --radius-lg: 22px;
+
+  --shadow-1: 0 1px 2px rgba(29, 35, 49, 0.04), 0 4px 14px rgba(29, 35, 49, 0.05);
+  --shadow-2: 0 10px 30px rgba(29, 35, 49, 0.1);
+  --shadow-primary: 0 8px 20px rgba(91, 108, 255, 0.28);
+
+  --font: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Hiragino Sans GB',
+    'Microsoft YaHei', system-ui, sans-serif;
+  --font-num: ui-monospace, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace;
+
+  --safe-b: env(safe-area-inset-bottom, 0px);
+
+  /* Element Plus 主题对齐 */
+  --el-color-primary: #5b6cff;
+  --el-color-primary-light-3: #8a97ff;
+  --el-color-primary-light-5: #aab4ff;
+  --el-color-primary-light-7: #cbd1ff;
+  --el-color-primary-light-8: #dde2ff;
+  --el-color-primary-light-9: #eef0ff;
+  --el-color-primary-dark-2: #4253f0;
+  --el-border-radius-base: 12px;
+  --el-font-family: var(--font);
+  --el-text-color-primary: #1d2331;
+  --el-text-color-regular: #5b6478;
+  --el-box-shadow-light: 0 10px 30px rgba(29, 35, 49, 0.1);
+}
