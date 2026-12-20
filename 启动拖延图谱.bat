@@ -1,4 +1,5 @@
 @echo off
+chcp 936 >nul
 setlocal
 title моясм╪фв - мояс╥жнЖсКхАптлАпя
 cd /d "%~dp0"
